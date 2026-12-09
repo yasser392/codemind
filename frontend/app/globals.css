@@ -1,0 +1,112 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* Evidence yellow is reserved for cited code. Do not use it for anything else. */
+:root {
+  --background: #f5f7fa;
+  --surface: #ffffff;
+  --foreground: #1b2430;
+  --muted: #526173;
+  --line: #d3dae3;
+  --interactive: #1f5fa8;
+  --evidence: #ffe27a;
+  --danger: #a8322a;
+  --destructive: #b42318;
+  color-scheme: light;
+}
+
+.dark {
+  --background: #1b2430;
+  --surface: #253243;
+  --foreground: #e6ebf2;
+  --muted: #a3b1c2;
+  --line: #3a4a5f;
+  --interactive: #8ab8f0;
+  --evidence: #f2c94c;
+  --danger: #f2a097;
+  --destructive: #b42318;
+  color-scheme: dark;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-surface: var(--surface);
+  --color-foreground: var(--foreground);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-interactive: var(--interactive);
+  --color-evidence: var(--evidence);
+  --color-danger: var(--danger);
+  --font-sans: "Schibsted Grotesk Variable", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono Variable", ui-monospace, monospace;
+  --radius-control: 4px;
+
+  /* Names used by shadcn/ui components, mapped to CodeMind's tokens */
+  --color-primary: var(--interactive);
+  --color-primary-foreground: var(--background);
+  --color-secondary: var(--surface);
+  --color-secondary-foreground: var(--foreground);
+  --color-accent: var(--line);
+  --color-accent-foreground: var(--foreground);
+  --color-muted-foreground: var(--muted);
+  --color-popover: var(--surface);
+  --color-popover-foreground: var(--foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--line);
+  --color-input: var(--line);
+  --color-ring: var(--interactive);
+}
+
+@layer base {
+  *,
+  ::before,
+  ::after {
+    border-color: var(--line);
+  }
+
+  body {
+    background: var(--background);
+    color: var(--foreground);
+    font-family: var(--font-sans);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--interactive);
+    outline-offset: 2px;
+  }
+}
+
+/* React Flow, restyled with the design tokens */
+.codemind-graph {
+  --xy-background-color: var(--background);
+  --xy-edge-stroke: var(--muted);
+  --xy-edge-stroke-selected: var(--interactive);
+  --xy-controls-button-background-color: var(--surface);
+  --xy-controls-button-background-color-hover: var(--line);
+  --xy-controls-button-color: var(--foreground);
+  --xy-controls-button-border-color: var(--line);
+  --xy-minimap-background-color: var(--surface);
+  --xy-minimap-mask-background-color: color-mix(in srgb, var(--background) 70%, transparent);
+  --xy-minimap-node-background-color: var(--line);
+}
+
+.codemind-graph .react-flow__node {
+  cursor: pointer;
+}
+
+.codemind-graph-dots {
+  --xy-background-pattern-color: var(--line);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .codemind-graph .react-flow__viewport {
+    transition: none !important;
+  }
+}
+
+/* Show code exactly as written: no ligatures turning -> into an arrow */
+.font-mono {
+  font-variant-ligatures: none;
+  font-feature-settings: "liga" 0, "calt" 0;
+}

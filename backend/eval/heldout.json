@@ -1,0 +1,45 @@
+{
+  "note": "Held-out set: written after tuning on questions.json, run once, not used for tuning.",
+  "repositories": [
+    {
+      "url": "https://github.com/pallets/markupsafe",
+      "commit": "4e111271b1494995708a9e878a10829b5e10c7ba",
+      "intents": [
+        {"en": "How are HTML special characters escaped?", "fr": "Comment les caractères spéciaux HTML sont-ils échappés ?", "targets": ["escape", "_escape_inner", "Markup.escape"]},
+        {"en": "How are HTML tags removed from markup?", "fr": "Comment les balises HTML sont-elles supprimées ?", "targets": ["Markup.striptags"]},
+        {"en": "How is escaped markup converted back to plain text?", "fr": "Comment le texte échappé est-il reconverti en texte brut ?", "targets": ["Markup.unescape"]},
+        {"en": "How does string formatting escape its arguments?", "fr": "Comment le formatage de chaîne échappe-t-il ses arguments ?", "targets": ["EscapeFormatter.format_field", "EscapeFormatter", "Markup.format", "Markup.__mod__", "_MarkupEscapeHelper"]},
+        {"en": "What happens if the C extension fails to build?", "fr": "Que se passe-t-il si l'extension C ne compile pas ?", "targets": ["ve_build_ext.build_extension", "ve_build_ext.run", "ve_build_ext", "BuildFailed", "run_setup", "show_message"]}
+      ],
+      "identifiers": [
+        {"q": "soft_str", "targets": ["soft_str"]},
+        {"q": "What does escape_silent return for None?", "targets": ["escape_silent"]}
+      ],
+      "negatives": [
+        "How are uploaded images stored in S3?",
+        "Comment les paiements par carte sont-ils traités ?",
+        "Which GraphQL resolvers fetch users?"
+      ]
+    },
+    {
+      "url": "https://github.com/sindresorhus/p-queue",
+      "commit": "7f272ab5ff2254c0dc2537b7977e88ede1cd55e8",
+      "intents": [
+        {"en": "How does the queue limit how many tasks run at the same time?", "fr": "Comment la file limite-t-elle le nombre de tâches exécutées en même temps ?", "targets": ["PQueue.#doesConcurrentAllowAnother", "PQueue.concurrency", "PQueue.#tryToStartAnother", "PQueue.#processQueue", "PQueue.#startNextTask"]},
+        {"en": "How are tasks with a higher priority run first?", "fr": "Comment les tâches de plus haute priorité passent-elles en premier ?", "targets": ["PriorityQueue.enqueue", "PriorityQueue.dequeue", "PriorityQueue", "lowerBound", "PQueue.setPriority"]},
+        {"en": "How is the rate limit over an interval enforced?", "fr": "Comment la limite de débit sur un intervalle est-elle appliquée ?", "targets": ["PQueue.#doesIntervalAllowAnother", "PQueue.#isRateLimitedNow", "PQueue.#onInterval", "PQueue.#consumeIntervalSlot", "PQueue.#initializeIntervalIfNeeded", "PQueue.#updateRateLimitState", "validateRateLimit"]},
+        {"en": "What happens when a task takes too long?", "fr": "Que se passe-t-il quand une tâche prend trop de temps ?", "targets": ["TimeoutError", "PQueue.#add", "PQueue.timeout", "validateTimeout"]},
+        {"en": "How can I wait until the queue is idle?", "fr": "Comment attendre que la file soit inactive ?", "targets": ["PQueue.onIdle", "PQueue.onEmpty", "PQueue.onPendingZero"]}
+      ],
+      "identifiers": [
+        {"q": "addAll", "targets": ["PQueue.addAll"]},
+        {"q": "Que fait PQueue.clear ?", "targets": ["PQueue.clear"]}
+      ],
+      "negatives": [
+        "How are database migrations run?",
+        "Comment le rendu côté serveur est-il configuré ?",
+        "How are JWT tokens refreshed?"
+      ]
+    }
+  ]
+}

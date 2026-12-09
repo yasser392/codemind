@@ -1,0 +1,233 @@
+{
+  "repositories": [
+    {
+      "url": "https://github.com/pallets/itsdangerous",
+      "commit": "672971d66a2ef9f85151e53283113f33d642dabd",
+      "intents": [
+        {
+          "en": "How is the HMAC signature computed?",
+          "fr": "Comment la signature HMAC est-elle calculée ?",
+          "targets": [
+            "HMACAlgorithm.get_signature",
+            "HMACAlgorithm",
+            "Signer.get_signature"
+          ]
+        },
+        {
+          "en": "How is the signing key derived from the secret key?",
+          "fr": "Comment la clé de signature est-elle dérivée de la clé secrète ?",
+          "targets": [
+            "Signer.derive_key"
+          ]
+        },
+        {
+          "en": "How is a signed value verified to recover the original value?",
+          "fr": "Comment une valeur signée est-elle vérifiée pour retrouver la valeur d'origine ?",
+          "targets": [
+            "Signer.unsign",
+            "Signer.verify_signature",
+            "TimestampSigner.unsign",
+            "Signer.validate"
+          ]
+        },
+        {
+          "en": "How is the maximum age of a timestamped signature checked?",
+          "fr": "Comment l'âge maximal d'une signature horodatée est-il vérifié ?",
+          "targets": [
+            "TimestampSigner.unsign",
+            "SignatureExpired",
+            "TimedSerializer.loads"
+          ]
+        },
+        {
+          "en": "How is data compressed before it is put in a URL?",
+          "fr": "Comment les données sont-elles compressées avant d'être mises dans une URL ?",
+          "targets": [
+            "URLSafeSerializerMixin.dump_payload",
+            "URLSafeSerializerMixin"
+          ]
+        },
+        {
+          "en": "How does base64 decoding handle invalid input?",
+          "fr": "Comment le décodage base64 gère-t-il une entrée invalide ?",
+          "targets": [
+            "base64_decode"
+          ]
+        },
+        {
+          "en": "How does key rotation work with several secret keys?",
+          "fr": "Comment fonctionne la rotation avec plusieurs clés secrètes ?",
+          "targets": [
+            "Serializer.iter_unsigners",
+            "_make_keys_list",
+            "Signer.secret_key",
+            "Serializer.secret_key",
+            "Signer.__init__",
+            "Serializer.__init__"
+          ]
+        },
+        {
+          "en": "Which error is raised when the payload cannot be decoded?",
+          "fr": "Quelle erreur est levée quand le contenu ne peut pas être décodé ?",
+          "targets": [
+            "BadPayload",
+            "Serializer.load_payload",
+            "URLSafeSerializerMixin.load_payload"
+          ]
+        }
+      ],
+      "identifiers": [
+        {
+          "q": "want_bytes",
+          "targets": [
+            "want_bytes"
+          ]
+        },
+        {
+          "q": "What does int_to_bytes do?",
+          "targets": [
+            "int_to_bytes"
+          ]
+        },
+        {
+          "q": "Explain loads_unsafe",
+          "targets": [
+            "Serializer.loads_unsafe",
+            "TimedSerializer.loads_unsafe"
+          ]
+        },
+        {
+          "q": "TimestampSigner.get_timestamp",
+          "targets": [
+            "TimestampSigner.get_timestamp"
+          ]
+        },
+        {
+          "q": "Où est utilisé is_text_serializer ?",
+          "targets": [
+            "is_text_serializer"
+          ]
+        }
+      ],
+      "negatives": [
+        "How are user passwords hashed with bcrypt?",
+        "Which database tables store user accounts?",
+        "How does the application send emails?",
+        "Comment configurer le déploiement Kubernetes ?",
+        "Where is the React login form rendered?"
+      ]
+    },
+    {
+      "url": "https://github.com/sindresorhus/ky",
+      "commit": "3541888878c4d303a8bc2ad61815f4e048f55a5d",
+      "intents": [
+        {
+          "en": "How is the delay between retries computed?",
+          "fr": "Comment le délai entre deux tentatives est-il calculé ?",
+          "targets": [
+            "Ky.#calculateRetryDelay",
+            "Ky.#calculateDelay",
+            "calculateRetryTimingDelay"
+          ]
+        },
+        {
+          "en": "How is the Retry-After response header read?",
+          "fr": "Comment l'en-tête de réponse Retry-After est-il lu ?",
+          "targets": [
+            "getRetryTimingHeader",
+            "calculateRetryTimingDelay",
+            "parseDate",
+            "Ky.#calculateRetryDelay"
+          ]
+        },
+        {
+          "en": "How is a request timeout enforced?",
+          "fr": "Comment le délai d'expiration d'une requête est-il appliqué ?",
+          "targets": [
+            "timeout",
+            "raceWithTimeout",
+            "Ky.#raceWithTotalTimeout",
+            "Ky.#getEffectiveTimeout",
+            "TimeoutError"
+          ]
+        },
+        {
+          "en": "How are hooks run before each request is sent?",
+          "fr": "Comment les hooks sont-ils exécutés avant l'envoi de chaque requête ?",
+          "targets": [
+            "Ky.#runBeforeRequestHooks"
+          ]
+        },
+        {
+          "en": "How are options of a parent instance merged when extending it?",
+          "fr": "Comment les options d'une instance parente sont-elles fusionnées lors d'une extension ?",
+          "targets": [
+            "deepMerge",
+            "deepMergeInternal",
+            "validateAndMerge",
+            "mergeHooks",
+            "mergeHeaders",
+            "createInstance"
+          ]
+        },
+        {
+          "en": "How is download progress reported?",
+          "fr": "Comment la progression du téléchargement est-elle signalée ?",
+          "targets": [
+            "streamResponse",
+            "withProgress"
+          ]
+        },
+        {
+          "en": "Which error is thrown when the response status is not 2xx?",
+          "fr": "Quelle erreur est levée quand le statut de la réponse n'est pas 2xx ?",
+          "targets": [
+            "HTTPError",
+            "Ky.#shouldThrowHttpErrors",
+            "Ky.#throwProcessedError",
+            "isHTTPError"
+          ]
+        }
+      ],
+      "identifiers": [
+        {
+          "q": "normalizeRetryOptions",
+          "targets": [
+            "normalizeRetryOptions"
+          ]
+        },
+        {
+          "q": "What does isHTTPError check?",
+          "targets": [
+            "isHTTPError"
+          ]
+        },
+        {
+          "q": "Explain Ky.create",
+          "targets": [
+            "Ky.create"
+          ]
+        },
+        {
+          "q": "Que fait mergeHeaders ?",
+          "targets": [
+            "mergeHeaders"
+          ]
+        },
+        {
+          "q": "limitResponseSize",
+          "targets": [
+            "limitResponseSize"
+          ]
+        }
+      ],
+      "negatives": [
+        "How are images resized and cropped?",
+        "Which SQL database stores user accounts?",
+        "How are WebSocket connections reconnected after a drop?",
+        "Comment les e-mails de bienvenue sont-ils envoyés ?",
+        "How is the Kubernetes deployment configured?"
+      ]
+    }
+  ]
+}
